@@ -1,18 +1,19 @@
-from pydantic import BaseModel, EmailStr
+from uuid import UUID
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 from app.core.enums import UserRole
 
 
 class RegisterRequest(BaseModel):
     email: EmailStr
-    password: str
+    password: str = Field(min_length=8, max_length=128)
     role: UserRole
 
 
 class UserResponse(BaseModel):
-    id: str
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
     email: EmailStr
     role: UserRole
-
-    class Config:
-        from_attributes = True
+    is_active: bool
