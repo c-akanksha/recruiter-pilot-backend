@@ -10,7 +10,6 @@ from app.core.enums import UserRole
 from app.models.base import TimestampMixin, UUIDMixin
 
 
-
 class User(TimestampMixin, UUIDMixin, Base):
     __tablename__ = "users"
 
@@ -30,7 +29,4 @@ class User(TimestampMixin, UUIDMixin, Base):
         nullable=False,
     )
 
-    is_active: Mapped[bool] = mapped_column(
-        Boolean,
-        default=True
-    )
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
